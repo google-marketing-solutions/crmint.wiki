@@ -44,6 +44,20 @@ EOF
 
 ```sh
 $ mkvirtualenv crmint
+````
+
+## Configure the project
+
+**Clone the repository**
+
+```sh
+(crmint)$ git clone https://github.com/google/crmint.git
+(crmint)$ cd crmint
+```
+
+**Run the setup commands**
+
+```sh
 (crmint)$ bin/app setup
 (crmint)$ bin/app dev setup
 (crmint)$ bin/app dev do requirements
