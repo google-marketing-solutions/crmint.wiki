@@ -51,13 +51,14 @@ $ mkvirtualenv crmint
 **Clone the repository**
 
 ```sh
-(crmint)$ git clone https://github.com/google/crmint.git
-(crmint)$ cd crmint
+$ git clone https://github.com/google/crmint.git
+$ cd crmint
 ```
 
 **Run the setup commands**
 
 ```sh
+$ workon crmint
 (crmint)$ bin/app setup
 (crmint)$ bin/app dev setup
 (crmint)$ bin/app dev do requirements
