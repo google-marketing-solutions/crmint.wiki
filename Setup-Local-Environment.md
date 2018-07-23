@@ -8,8 +8,6 @@
     $ echo "" >> ~/.bashrc && cat <<EOF >> ~/.bashrc
     # gcloud command line
     export GOOGLE_CLOUD_SDK=$HOME/google-cloud-sdk
-    source $GOOGLE_CLOUD_SDK/path.zsh.inc
-    source $GOOGLE_CLOUD_SDK/completion.zsh.inc
     EOF
     ```
 1. Reload the new definitions: `$ source ~/.bashrc`
