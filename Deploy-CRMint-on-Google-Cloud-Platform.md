@@ -3,7 +3,7 @@
 1. Go to https://console.cloud.google.com
 1. Select or create your project
 1. Click "Cloud Shell" button
-    ![Cloud Shell Button](https://lh5.googleusercontent.com/h8M5cpTVH8fJMnvOB8Dh6heBOkS3nBmHeKAXRcpn3uGud5_k_NqyZfc4lxuI-6tnGEiouiZCZxSVeg=w1407-h780-rw)
+    ![Cloud Shell Button](https://drive.google.com/uc?id=18F_fFqBSIzZUHbt68FMzwLiLW6SIDkTh)
 
 
 You are now ready to copy-paste these commands into the Cloud Shell Terminal:
