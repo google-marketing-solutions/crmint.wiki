@@ -16,5 +16,6 @@ It has been made easy to be deployed on Google App Engine, leveraging Google Clo
 
 * [Home](./Home)
 * [Deploy on Google Cloud Platform](./Deploy-CRMint-on-Google-Cloud-Platform)
+* [Update to the latest build](./Update-CRMint-to-the-latest-version)
 * [Setup local environment](./Setup-Local-Environment)
 * [Run Tests](./Run-Tests)
