@@ -13,7 +13,7 @@ You are now ready to copy-paste these commands into the Cloud Shell Terminal:
 ```sh
 cd crmint
 git fetch origin
-git checkout nightly
+git checkout master
 
 # Re-run the setup in case new elements are needed.
 bin/app cloud setup
