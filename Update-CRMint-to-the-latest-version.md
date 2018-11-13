@@ -1,5 +1,3 @@
-> Nightly builds are still under test by our technical team. Please reach out to us in case of an issue.
-
 ## Step by step update
 
 1. Go to https://console.cloud.google.com
