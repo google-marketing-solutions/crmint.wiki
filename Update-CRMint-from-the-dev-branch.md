@@ -9,15 +9,8 @@
 You are now ready to copy-paste these commands into the Cloud Shell Terminal:
 
 ```sh
-cd crmint
-git fetch origin
-git checkout dev
-git pull --rebase
-
-# Install the command-line
-virtualenv --python=python2 venv
-. venv/bin/activate
-pip install -e cli/
+# Install/Update the command-line
+bash <(curl -Ls https://raw.githubusercontent.com/google/crmint/dev/scripts/install.sh) dev
 
 # Migrate the old-stage definition to the new-stage definition
 crmint stages migrate
