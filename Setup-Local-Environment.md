@@ -14,39 +14,7 @@
 1. Initialize the SDK: `$ gcloud init`
 
 
-## macOS setup
-
-**Install dependencies**
-
-```sh
-$ brew install coreutils python
-````
-
-## Setup the virtualenv
-
-**Install virtualenvwrapper lib**
-
-It will ensure all dependencies are concealed into a virtualenv, to avoid conflicts with other projects that you might have.
-
-```sh
-$ pip install virtualenvwrapper
-$ echo "" >> ~/.bashrc && cat <<EOF >> ~/.bashrc
-# Python virtualenv wrapper
-export WORKON_HOME=$HOME/.virtualenvs
-export PROJECT_HOME=$HOME/Devel
-export VIRTUALENVWRAPPER_PYTHON=$(which python)
-export VIRTUALENVWRAPPER_VIRTUALENV=`brew --prefix`/bin/virtualenv
-source `brew --prefix`/bin/virtualenvwrapper.sh
-EOF
-```
-
-**Create the virtualenv**
-
-```sh
-$ mkvirtualenv crmint
-````
-
-## Configure the project
+## Configure your local environment
 
 **Clone the repository**
 
@@ -55,12 +23,11 @@ $ git clone https://github.com/google/crmint.git
 $ cd crmint
 ```
 
-**Run the setup commands**
-
+**Run CRMint locally**
 ```sh
-$ workon crmint
-(crmint)$ bin/app setup
-(crmint)$ bin/app dev setup
-(crmint)$ bin/app dev do requirements
-(crmint)$ pip install -r backends/tests/requirements.txt
-```
+$ export APPLICATION_ID='your-google-cloud-project-id'
+$ docker-compose build
+$ docker-compose up
+````
+
+Congrats, you are now able to access your local CRMint interface!
