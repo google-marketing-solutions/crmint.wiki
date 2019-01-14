@@ -9,15 +9,17 @@
 You are now ready to copy-paste these commands into the Cloud Shell Terminal:
 
 ```sh
-cd crmint
-git fetch origin
-git checkout master
+# Install/Update the command-line
+bash <(curl -Ls https://raw.githubusercontent.com/google/crmint/master/scripts/install.sh) master
+
+# Migrate the old-stage definition to the new-stage definition
+crmint stages migrate
 
 # Re-run the setup in case new elements are needed.
-bin/app cloud setup
+crmint cloud setup
 
 # Deploy the updated App Engine services.
-bin/app cloud deploy
+crmint cloud deploy
 ```
 
 **Congratulations, you have updated CRMint!**
