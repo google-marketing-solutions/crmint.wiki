@@ -9,14 +9,17 @@
 You are now ready to copy-paste these commands into the Cloud Shell Terminal:
 
 ```sh
-git clone https://github.com/google/crmint.git
-cd crmint
+# Install the command-line.
+bash <(curl -Ls https://raw.githubusercontent.com/google/crmint/master/scripts/install.sh) master
 
-# Configures the GCP project with the resources needed.
-bin/app cloud setup
+# Create a stage definition for your environment.
+crmint stages create
 
-# Deploy the App Engine services.
-bin/app cloud deploy
+# Re-run the setup in case new elements are needed.
+crmint cloud setup
+
+# Deploy the updated App Engine services.
+crmint cloud deploy
 ```
 
 **Congratulations, you have deployed CRMint!**
