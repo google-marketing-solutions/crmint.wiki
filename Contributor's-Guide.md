@@ -30,6 +30,16 @@ This project follows [Google's Open Source Community Guidelines](https://opensou
 
 ## Contributor's Workflow
 
+### Forking the repo
+
+You have to fork [google/crmint](https://github.com/google/crmint) repository in order to contribute to the CRMint's source code:
+
+> A fork is a copy of a repository. Forking a repository allows you to freely experiment with changes without affecting the original project.
+>
+> Most commonly, forks are used to either propose changes to someone else's project or to use someone else's project as a starting point for your own idea.
+
+— _[Fork a repo](https://help.github.com/en/articles/fork-a-repo)_, GitHub Help
+
 ### Implementing a Feature
 
 1. Find an existing issue or create a new one describing what feature is missing in CRMint and why you think it's worth to implement it. For an existing issue, first check who's assigned to it:
@@ -78,10 +88,10 @@ This project follows [Google's Open Source Community Guidelines](https://opensou
 
 2. In a separate comment provide an estimation of when you're planning to submit a pull request with the bugfix. Please, don't be shy to add more comments reflecting your work progress, giving a heads up if work takes longer than expected, or pointing to the pull request with the bugfix.
 
-3. If you haven't done it yet, add `github.com:google/crmint.git` as a remote repo named `upstream` to your local repo cloned from your CRMint fork:
+3. If you haven't done it yet, add `github.com:google/crmint.git` as a read-only remote repo named `upstream` to your local repo cloned from your CRMint fork:
 
     ```bash
-    git remote add upstream git@github.com:google/crmint.git
+    git remote add upstream https://github.com/google/crmint.git
     ```
 
 4. Synchronize your `dev` branch with `dev` branch of `upstream` remote repo:
