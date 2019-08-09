@@ -38,10 +38,10 @@ This project follows [Google's Open Source Community Guidelines](https://opensou
 
 2. In a separate comment provide an estimation of when you're planning to submit a pull request with the implementation of the feature. Please, don't be shy to add more comments reflecting your work progress, giving a heads up if work takes longer than expected, or pointing to the pull request with the feature implementation.
 
-3. If you haven't done it yet, add `github.com:google/crmint.git` as a remote repo named `upstream` to your local repo cloned from your CRMint fork:
+3. If you haven't done it yet, add `github.com:google/crmint.git` as a read-only remote repo named `upstream` to your local repo cloned from your CRMint fork:
 
     ```bash
-    git remote add upstream git@github.com:google/crmint.git
+    git remote add upstream https://github.com/google/crmint.git
     ```
 
 4. Synchronize your `dev` branch with `dev` branch of `upstream` remote repo:
