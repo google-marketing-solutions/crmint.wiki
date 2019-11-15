@@ -154,6 +154,14 @@ $ cp ./backends/data/$PROJECT_ID.json ./backends/data/service-account.json
 
 **Run local CRMint**
 
+First, change to the CRMint's directory. Please, use a path to the directory where you have your CRMint repo cloned:
+
+```sh
+cd crmint/
+```
+
+Now it's time to build a Docker application and run it:
+
 ```sh
 $ export APPLICATION_ID=$PROJECT_ID
 $ docker-compose build
