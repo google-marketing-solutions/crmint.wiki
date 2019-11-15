@@ -40,6 +40,20 @@ You have to fork [google/crmint](https://github.com/google/crmint) repository in
 
 — _[Fork a repo](https://help.github.com/en/articles/fork-a-repo)_, GitHub Help
 
+
+### Cloning your fork of CRMint to your local machine
+
+In order to set up the development environment you have to clone your CRMint repo to your local machine:
+
+```sh
+git clone git@github.com:YourUsernameOnGithub/crmint.git
+```
+
+Please, don't forget to replace `YourUsernameOnGithub` with your actual username on Github.
+
+At this moment you might consider [Running CRMint on your local machine](#running-crmint-on-your-local-machine) just to get started quickly.
+
+
 ### Implementing a Feature
 
 1. Find an existing issue or create a new one describing what feature is missing in CRMint and why you think it's worth to implement it. For an existing issue, first check who's assigned to it:
@@ -118,6 +132,40 @@ You have to fork [google/crmint](https://github.com/google/crmint) repository in
 9. Once you're happy with the bugfix and with the tests, submit a pull request to the [`dev`](https://github.com/google/crmint/tree/dev) branch of [`google/crmint`](https://github.com/google/crmint/tree/dev) repo.
 
 10. Keep an eye on the comments to your pull request: we might require your help in improving the pull request if needed.
+
+
+## Running CRMint on your local machine
+
+**Create a GCP project (if needed)**
+```sh
+$ PROJECT_ID="my-crmint-${RANDOM:0:4}"
+$ gcloud projects create $PROJECT_ID --enable-cloud-apis --set-as-default
+```
+
+**Retrieve your GCP service account key (if needed)**
+```sh
+$ gcloud app create --region=europe-west
+$ gcloud iam service-accounts keys create \
+    "./backends/data/${PROJECT_ID}.json" \
+    --iam-account="${PROJECT_ID}@appspot.gserviceaccount.com" \
+    --key-file-type='json'
+$ cp ./backends/data/$PROJECT_ID.json ./backends/data/service-account.json
+```
+
+**Run local CRMint**
+
+```sh
+$ export APPLICATION_ID=$PROJECT_ID
+$ docker-compose build
+$ docker-compose up
+```
+
+Or:
+
+```sh
+$ APPLICATION_ID=$PROJECT_ID docker-compose build
+$ APPLICATION_ID=$PROJECT_ID docker-compose up
+```
 
 
 ## Improving CRMint's Documentation
