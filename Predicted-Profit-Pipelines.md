@@ -98,7 +98,7 @@ _Name of global variable: Recommended values_
 * BQ_ERP_DATASET_ID: As provided by the customer
 * BQ_GA_DATASET_ID: As provided by the customer
 * BQ_GA_PROJECT_ID: As provided by the customer
-* BQ_MCTABLE_ID: As provided by the customer
+* BQ_MC_TABLE_ID: As provided by the customer
 * BQ_MC_DATASET_ID: As provided by the customer
 * BQ_PROJECT_ID: As provided by the customer
 * FAP: 12
