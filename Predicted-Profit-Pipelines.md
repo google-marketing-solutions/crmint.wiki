@@ -36,7 +36,11 @@ This dataset will be used for storing all the tables created by the pipelines.
 Customers not using Google Analytics 360 cannot benefit from the automatic export of data to BigQuery. There they would need to use an alternative solution. This project provides a pipeline for importing this data from non ga360 to BigQuery called “GA import to BQ”. 
 Also as the schema of the GA360 export to BQ and the output of this pipeline don’t match 100%, there are two sets of pipelines built to work with the two use cases. For further details see below the section on 'Importing Pipelines'.
 
-#### For the “GA import to BQ” pipeline to work, you would need to manually create three BQ tables in the same BQ project & dataset with the following schema:
+#### For the “GA import to BQ” pipeline to work, you would need
+
+1) Grant CRMint service account read access to Google Analytics. The CRMint Service Account can be found in the Settings tab of your CRMint instance.
+
+2) to manually create three BQ tables in the same BQ project & dataset with the following schema:
 
 crmint_transactions
 * ga_transactions: INTEGER
