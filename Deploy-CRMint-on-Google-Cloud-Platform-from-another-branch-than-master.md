@@ -26,7 +26,7 @@ crmint cloud setup
 # Ensures the database schema is up-to-date.
 crmint cloud migrate
 
-# Deploy the updated App Engine services.
+# Retrieve the frontend URL when it's ready.
 crmint cloud url
 ```
 
