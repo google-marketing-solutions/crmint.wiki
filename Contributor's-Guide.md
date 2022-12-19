@@ -138,21 +138,16 @@ At this moment you might consider [Running CRMint on your local machine](#runnin
 
 **Create a GCP project (if needed)**
 ```sh
-$ PROJECT_ID="my-crmint-${RANDOM:0:4}"
-$ gcloud projects create $PROJECT_ID --enable-cloud-apis --set-as-default
+$ YOUR_PROJECT_ID="my-crmint-${RANDOM:0:4}"
+$ gcloud projects create $YOUR_PROJECT_ID --enable-cloud-apis --set-as-default
 ```
 
-**Retrieve your GCP service account key (if needed)**
+**Ensure you have the Application Default credentials locally**
 ```sh
-$ gcloud app create --region=europe-west
-$ gcloud iam service-accounts keys create \
-    "./backends/data/${PROJECT_ID}.json" \
-    --iam-account="${PROJECT_ID}@appspot.gserviceaccount.com" \
-    --key-file-type='json'
-$ cp ./backends/data/$PROJECT_ID.json ./backends/data/service-account.json
+$ gcloud auth application-default login
 ```
 
-**Run local CRMint**
+**Run CRMint locally**
 
 First, change to the CRMint's directory. Please, use a path to the directory where you have your CRMint repo cloned:
 
@@ -163,7 +158,7 @@ cd crmint/
 Now it's time to build a Docker application and run it:
 
 ```sh
-$ export APPLICATION_ID=$PROJECT_ID
+$ export GOOGLE_CLOUD_PROJECT=$YOUR_PROJECT_ID
 $ docker-compose build
 $ docker-compose up
 ```
@@ -171,13 +166,11 @@ $ docker-compose up
 Or:
 
 ```sh
-$ APPLICATION_ID=$PROJECT_ID docker-compose build
-$ APPLICATION_ID=$PROJECT_ID docker-compose up
+$ GOOGLE_CLOUD_PROJECT=$YOUR_PROJECT_ID docker-compose build
+$ GOOGLE_CLOUD_PROJECT=$YOUR_PROJECT_ID docker-compose up
 ```
 
 
 ## Improving CRMint's Documentation
 
-CRMint's documentation website is created using [Jekyll](https://jekyllrb.com/). Most of the pages are generated from source markdown files in `docsource` directory, and CRMint workers reference is automatically generated from `backends/core/workers.py` file using custom Jekyll plugin `docsource/_plugins/crmint-workers.rb`.
-
-\# TODO
+CRMint's documentation website is created using [Jekyll](https://jekyllrb.com/). Most of the pages are generated from source markdown files in the `docs/` directory, and CRMint workers reference is automatically generated from `backends/jobs/workers/**/*.py` files using custom Jekyll plugin `docsource/_plugins/crmint-workers.rb`.
