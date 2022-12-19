@@ -25,7 +25,7 @@ $ cd crmint
 
 **Run CRMint locally**
 ```sh
-$ export APPLICATION_ID='your-google-cloud-project-id'
+$ export GOOGLE_CLOUD_PROJECT='your-google-cloud-project-id'
 $ docker-compose build
 $ docker-compose up
 ````
