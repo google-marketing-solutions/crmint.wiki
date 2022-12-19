@@ -1,21 +1,9 @@
-## Prepare MySQL test database
+## Running tests locally
+
+Install the [act](https://github.com/nektos/act) tool to run Github Actions locally.
 
 ```sh
-$ mysql -u root <<EOF
-  CREATE USER IF NOT EXISTS 'crmint'@'localhost' IDENTIFIED BY 'crmint';
-  CREATE DATABASE IF NOT EXISTS crmintapp_test;
-  GRANT ALL PRIVILEGES ON crmintapp_test.* TO 'crmint'@'localhost';
-EOF
+$ act --reuse --bind
 ```
 
-## Run Python tests
-
-```sh
-$ workon crmint
-(crmint)$ cd ./backends
-(crmint)$ python runtests.py $GOOGLE_CLOUD_SDK
-```
-
-## Run Javascript tests
-
-TODO
+Cannot be easier than this!
