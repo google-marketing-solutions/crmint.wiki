@@ -9,9 +9,6 @@
 You are now ready to copy-paste these commands into the Cloud Shell Terminal (replacing the `YOUR_USERNAME` and `YOUR_BRANCH` variables with meaningful values):
 
 ```sh
-# Double check if a Cloud Project is selected.
-[ "$GOOGLE_CLOUD_PROJECT" == "" ] && echo -n 'Input a Cloud Project ID: ' && read project_id && gcloud config set project "$project_id"
-
 # Install the command-line.
 YOUR_USERNAME="..."
 YOUR_BRANCH="..."
