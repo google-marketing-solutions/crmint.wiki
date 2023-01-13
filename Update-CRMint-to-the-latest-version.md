@@ -1,30 +1,5 @@
-## Step by step update
+## Step by step guide on Cloud Shell
 
-1. Go to https://console.cloud.google.com
-1. Select or create your project
-1. Click "Cloud Shell" button
-    ![Cloud Shell Button](https://drive.google.com/uc?id=18F_fFqBSIzZUHbt68FMzwLiLW6SIDkTh)
+Easy step by step tutorial built into Cloud Shell:
 
-
-You are now ready to copy-paste these commands into the Cloud Shell Terminal (replacing the `YOUR_USERNAME` and `YOUR_BRANCH` variables with meaningful values):
-
-```sh
-# Install/Update the command-line
-YOUR_USERNAME="..."
-YOUR_BRANCH="..."
-bash <(curl -Ls https://raw.githubusercontent.com/$YOUR_USERNAME/crmint/$YOUR_BRANCH/scripts/install.sh) $YOUR_BRANCH
-
-# Create a stage definition for your environment (if not already available).
-crmint stages create
-
-# Re-run the setup in case new elements are needed.
-crmint cloud setup
-
-# Ensures the database schema is up-to-date.
-crmint cloud migrate
-
-# Retrieve the frontend URL when it's ready.
-crmint cloud url
-```
-
-**Congratulations, you have updated CRMint!**
+[![Open in Cloud Shell](https://gstatic.com/cloudssh/images/open-btn.svg)](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2Fgoogle%2Fcrmint&cloudshell_git_branch=master&cloudshell_tutorial=docs%2Fdocs%2Fquickstart%2Fupdate.md&show=terminal)
