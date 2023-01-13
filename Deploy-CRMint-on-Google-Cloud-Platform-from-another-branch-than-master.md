@@ -12,10 +12,13 @@ You are now ready to copy-paste these commands into the Cloud Shell Terminal (re
 # Install the command-line.
 YOUR_USERNAME="..."
 YOUR_BRANCH="..."
-bash <(curl -Ls https://raw.githubusercontent.com/$YOUR_USERNAME/crmint/$YOUR_BRANCH/scripts/install.sh) $YOUR_BRANCH
+source <(curl -Ls https://raw.githubusercontent.com/$YOUR_USERNAME/crmint/$YOUR_BRANCH/scripts/install.sh) $YOUR_BRANCH
 
 # Create a stage definition for your environment.
 crmint stages create
+
+# Checks a few things
+crmint cloud checklist
 
 # Re-run the setup in case new elements are needed.
 crmint cloud setup
