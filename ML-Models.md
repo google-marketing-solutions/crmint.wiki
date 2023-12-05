@@ -39,7 +39,7 @@ A new feature has been added to the UI under ML Models. This feature is a compre
             * Conversion Action Details  ▶️  Look in URL  ▶️  Copy Value for ctId (If You See ctId=0123456789 
 Then 0123456789 is Your Conversion Action ID)
 
-#### Install CRMint 
+## Install CRMint 
 
 Follow the [installation guide for CRMint](https://shell.cloud.google.com/cloudshell/editor?cloudshell_git_repo=https%3A%2F%2Fgithub.com%2Fgoogle%2Fcrmint&cloudshell_git_branch=master&cloudshell_tutorial=docs%2Fdocs%2Fquickstart%2Fcloudshell.md&show=terminal). It will step you through the entire setup process and offer a link at the end which will allow you to access the application UI.
 
