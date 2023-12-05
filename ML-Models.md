@@ -60,3 +60,55 @@ Things to note:
     * Can also view this URL here: https://console.cloud.google.com/security/ccm/lbCertificates/details/crmint-managed
         * Simply copy and paste the URL under Domain on this page in a new tab.
 
+## UI Walkthrough
+
+### Create a New ML Model
+1. Select ML Models tab.
+2. Select New Model.
+3. Enter the model name (strictly used to give meaning to this configuration).
+4. Enter the dataset name (where the first_party table, mentioned above in the prerequisites, is created and where the BQML model and associated predictions and output will live).
+5. Specify your data source (GA4 data only, First Party Data only, or a combination of the two).
+6. Specify your training and predictive timespans (how much data measured in days to use for each step).
+    * For example the training timespan could by 30 and predictive timespan 1 day. In this case the generated model will consider a timespan that starts 33 days ago and ends 3 days ago for the training and when predicting it will use data from 2 days ago to yesterday. This ensures that the correct amount of data is used (per your configuration) and, crucially, that the two datasets don’t overlap.
+7. Select the User Identifier (what the model should use to join the two data sources and/or what it should use to group the data). 
+    * If using first_party as a data source:
+        * If selecting User ID both the first_party table and the GA4 events need to have user_id populated.
+        * If selecting Client ID the first_party table needs to contain a user_pseudo_id.
+8. Select a Type (this is the type of model and at first only a couple of options are available).
+9. A list of available hyper-parameters will be presented. These can be removed (by unchecking them) or altered by selecting a new option in the dropdowns or grabbing the sliders and adjusting.
+10. Select Fetch within the green box next to Variables.
+    * This will use the BigQuery dataset and table provided under **Input Configuration** to locate the first party table and use the GA4 configuration under Settings to locate the GA4 event data in BigQuery. It will show a list of variables for selection (feature/label/etc) based on GA4 events existing in BigQuery within the timespan you selected for training and will list the columns within the first party table as well.
+11. Select the role for each variable that matters for the model.
+    * Variable Descriptions:
+        * Client ID / User ID - The user identifier to use to join the GA4 and 1P data together.
+        * Feature - What to provide to the model that might be a determining factor for the outcome you're trying to predict. This is the input feature that the model will use. 
+        * Label - The outcome you’re interested in predicting.
+        * First Value (Regression Models Only) - The first purchase/subscription/etc that has a monetary value you want to exclude from the label.
+        * Trigger Date (First Party Variables Only) - Only consider GA4 events that took place up to or prior to this date. (Example: inquiry date)
+        * Trigger Event (Classification Models Only) - Only consider GA4 events that took place up to or prior to the date associated with the first of this event for a given user identifier. (Example: website form submission date)
+
+12. Specify the number of segments to use when building out predicted conversion rate ranges. This approach is best practice in assigning a conversion rate based on where the prediction falls in a range.
+13. Adjust the class imbalance ratio (how much the data is expected to lean towards no purchase, no enroll, no subscribe, etc).
+14. Enter the fields necessary for the output configuration (where the data should be sent and how to send it to that destination).
+    * In the case of a classification type model: specify the average conversion value. This average conversion value will be used by the model as a way to generate a conversion value from a predicted conversion rate.
+
+### View/Edit an Existing Model
+1. Select the model you wish to view from the list by clicking the name.
+2. Let’s explore this page a little.
+    * The name of the model is in the top left corner.
+    * Notice the Edit option in the top right corner. 
+    * This can be used to modify the configuration of this model. Modifying any model will delete the existing pipelines and re-create them with the updated settings (including any altered SQL).
+    * The tabs under this (Training and Predictive) denote the different pipelines that were generated.
+    * Under the Training tab there’s a training pipeline listed which can be selected to view, edit, run, or schedule. More on that later.
+    * Under the Predictive tab there’s a predictive pipeline listed, but this tab will have more components to it as the predictive pipeline has more steps. At the bottom are additional SQL which represent different steps in the pipeline.
+3. Once a pipeline is selected by clicking on the name the following page will be presented. Let’s explore this.
+    * In the top left is the generated name of the pipeline.
+    * In the top right there are options to Run the pipeline, Edit it, or Add a Job to it.
+        * Run manually triggers the pipeline to run once.
+        * Edit allows for updating the schedule, setting it to run on a schedule, etc.
+        * Add Job allows for adding additional steps to the pipeline if necessary.
+    * The tabs allow for viewing different aspects of the pipeline.
+        * Pipeline tab gives a view of the jobs/steps and the order they execute.
+        * Jobs tab gives a more detailed view of the jobs and includes things like status, its dependencies, and when the last activity was for it.
+        * Logs tab gives a view of any log messages generated when running the jobs in the pipeline. This is where errors and more detailed status messages will be displayed.
+    * Selecting a step under the Pipeline tab will bring you to an edit page allowing you to modify the step/job and associated SQL script.
