@@ -47,7 +47,7 @@ Things to note:
 * You need to be Google Cloud Project Owner to successfully install it.
 * If you stumble upon any issues with this process, please check the [issues page](https://github.com/google-marketing-solutions/crmint/issues) first.
 
-#### Post-Installation (Configuration & Cleanup)
+## Post-Installation (Configuration & Cleanup)
 1. If you plan to output the results of the Model to Google Analytics 4 Measurement Protocol as an Event:
     * Access the Settings tab within the UI and add the necessary Google Analytics 4 API secret and Google Analytics Measurement ID (see above for how to acquire these) then save.
 2. If you plan to use Google Analytics 4 event data as a data source for the model (as model variables - features/label):
